@@ -1,0 +1,16 @@
+# systemd service — one scan cycle. Pair with job-watcher.timer.
+# Install (user units): copy both files to ~/.config/systemd/user/, put the app
+# at ~/ts-job-matcher with a filled-in .env, then:
+#   systemctl --user daemon-reload
+#   systemctl --user enable --now job-watcher.timer
+#   loginctl enable-linger "$USER"     # keep running after logout
+[Unit]
+Description=Trust & Safety job watcher (one scan cycle)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+WorkingDirectory=%h/ts-job-matcher
+EnvironmentFile=%h/ts-job-matcher/.env
+ExecStart=/usr/bin/python3 %h/ts-job-matcher/job_watcher.py --once
