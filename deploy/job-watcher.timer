@@ -1,0 +1,11 @@
+# systemd timer — fire the watcher every 30 minutes (and 2 min after boot).
+[Unit]
+Description=Run the Trust & Safety job watcher every 30 minutes
+
+[Timer]
+OnBootSec=2min
+OnUnitActiveSec=30min
+Persistent=true
+
+[Install]
+WantedBy=timers.target
